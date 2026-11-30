@@ -16,13 +16,17 @@ class PortfolioLocalDataSource {
                 company = "오토위니",
                 role = "Android Developer",
                 period = "2023.12 — Present",
-                description = "글로벌 중고차 거래 서비스의 성능과 구조를 개선하고, Compose 기반 영상·콘텐츠 경험을 개발합니다.",
+                description = "글로벌 중고차 거래 플랫폼 오토위니에서 Android 앱 개발을 담당하고 있습니다.\n\n" +
+                    "월간 활성 사용자(MAU) 28만 명 규모의 오토위니 바이어 앱을 운영하고 있습니다. " +
+                    "오토위니와 옥션위니의 셀러 앱에서는 판매자가 차량 사진과 동영상을 안정적으로 업로드하고 매물 등록까지 원활하게 마칠 수 있도록 등록 과정을 개선하고 있습니다.",
             ),
             ExperienceEntity(
                 company = "씨비파이낸셜솔루션",
                 role = "Android Developer",
                 period = "2021.09 — 2023.11",
-                description = "위치 기반 SNS와 금융상품 비교 앱의 설계, 출시, 운영 및 하이브리드 전환을 담당했습니다.",
+                description = "위치 기반 SNS 피카로카와 예적금 비교 서비스 저축하나로의 Android 앱 개발과 출시를 담당했습니다.\n\n" +
+                    "피카로카는 해외 사용자도 지도에서 주변 콘텐츠를 쉽게 탐색할 수 있도록 Google Maps를 적용하고 다국어 지원을 개선해 글로벌로 출시했습니다. " +
+                    "저축하나로는 금융 서비스의 보안 요구사항을 반영해 네이티브 앱으로 출시했고, 이후 상품 비교 화면을 앱 업데이트 없이도 변경할 수 있도록 하이브리드 구조로 전환했습니다.",
             ),
         ),
         projects = listOf(
@@ -30,7 +34,7 @@ class PortfolioLocalDataSource {
                 id = "autowini-buyer",
                 isCompanyProject = true,
                 name = "오토위니 바이어 · 셀러",
-                description = "자동차·트럭·중장비·부품의 글로벌 거래를 지원하는 바이어·셀러 Android 서비스입니다.",
+                description = "글로벌 중고차 거래 플랫폼의 Android 앱입니다. 바이어는 매물을 탐색하고, 셀러는 차량 사진과 영상을 등록해 매물을 관리합니다.",
                 tags = listOf("Kotlin", "Jetpack Compose", "Firebase Analytics", "App Links", "Multipart Upload"),
                 period = "2023.12 — 2026.04",
                 role = "바이어·셀러 Android 개발 · 레거시 개선 · 운영",
@@ -96,7 +100,7 @@ class PortfolioLocalDataSource {
                 id = "auctionwini",
                 isCompanyProject = true,
                 name = "옥션위니 바이어 · 셀러",
-                description = "글로벌 자동차 경매의 바이어 참여와 셀러 차량 등록을 지원하는 Android 서비스입니다.",
+                description = "중고차 경매 플랫폼의 Android 앱입니다. 바이어는 경매 차량을 탐색하고 입찰하며, 셀러는 경매에 차량을 출품합니다.",
                 tags = listOf("Kotlin", "Jetpack Compose", "Hilt", "Multi-module", "MVI", "Media3"),
                 period = "2024.08 — 2026.01",
                 role = "바이어·셀러 Android 개발",
