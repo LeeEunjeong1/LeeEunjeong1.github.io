@@ -114,18 +114,19 @@ class PortfolioLocalDataSource {
                 ),
                 areas = listOf(
                     ProjectAreaEntity(
-                        title = "Auctionwini 바이어앱 · Compose 네이티브 전환",
+                        title = "Auctionwini 바이어앱 · 첫 화면의 흰 화면을 줄이기 위한 Compose 전환",
                         period = "2024.08 — 2025.07",
-                        description = "Java·WebView 중심의 메인 화면은 해외 환경에서 진입에 최대 10초가 걸렸고, 화면과 기능의 결합도가 높아 작은 변경도 넓은 범위에 영향을 주었습니다. 운영을 멈추지 않고 구조를 전환해야 했습니다.",
+                        description = "옥션위니 바이어 앱은 Java와 XML 기반으로 운영되고 있었고, 메인 화면은 WebView로 표시했습니다. 앱을 열어도 콘텐츠가 나타나기까지 시간이 오래 걸렸고, 그동안 흰 화면이 계속 보였습니다. 바이어가 앱에 들어와 경매 차량을 탐색하기까지 기다려야 한다는 점이 개선의 출발점이었습니다.",
                         highlights = listOf(
-                            "WebView 기반 메인 화면의 Compose 네이티브 전환 주도",
+                            "서비스 운영을 이어가면서 전환할 수 있도록 기존 코드와 Compose UI가 함께 동작하는 구조를 유지했습니다.",
+                            "먼저 메인 화면을 구역별로 나눠 Compose를 적용하고, 이후 리스트 → 로그인·회원가입 → 상세 화면 순으로 전환 범위를 넓혔습니다.",
                             "기능·책임 기준 멀티모듈과 의존성 방향 설계",
                             "Hilt와 UiState·Intent 중심 MVI 적용",
                             "FCM 독립 모듈화와 Java 코드 Kotlin 마이그레이션",
-                            "API 응답·UI 모델 단순화와 점진적 마이그레이션",
+                            "API 응답·UI 모델 단순화",
                         ),
                         achievements = listOf(
-                            "해외 환경 화면 진입 시간 10초에서 2초로 약 80% 단축",
+                            "메인 화면을 Compose로 전환한 뒤, 해외 환경에서 화면 진입 시간이 약 10초에서 2초로 줄었습니다.",
                             "Compose 네이티브 UI 전환으로 화면 응답성 개선",
                             "멀티모듈 구조로 변경 영향 범위와 레거시 의존성 축소",
                         ),
