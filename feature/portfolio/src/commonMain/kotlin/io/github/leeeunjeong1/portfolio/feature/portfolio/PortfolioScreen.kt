@@ -38,6 +38,7 @@ fun PortfolioScreen(
                 HeroSection(portfolio = state.portfolio, compact = compact)
                 AboutSection(state.portfolio.about)
                 SkillsSection(state.portfolio.skills)
+                AiWorkflowSection(compact)
                 ExperienceSection(state.portfolio.experiences)
                 ProjectsSection(
                     projects = state.portfolio.projects,
