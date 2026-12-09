@@ -1,6 +1,7 @@
 package io.github.leeeunjeong1.portfolio.feature.portfolio
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,7 +10,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -18,6 +24,7 @@ import io.github.leeeunjeong1.portfolio.core.designsystem.component.PortfolioSec
 import io.github.leeeunjeong1.portfolio.core.model.Project
 import io.github.leeeunjeong1.portfolio.core.model.ProjectArea
 import io.github.leeeunjeong1.portfolio.core.model.ProjectChallenge
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.AutowiniScreenshots
 
 @Composable
 fun ProjectDetailScreen(
@@ -160,7 +167,16 @@ private fun ProjectContent(
                 }
             }
 
-            if (project.areas.isNotEmpty()) {
+            if (project.id == "autowini-buyer") {
+                project.areas.groupBy { it.title.substringBefore(" · ") }.forEach { (app, cases) ->
+                    PortfolioSection(app) {
+                        AutowiniScreenshots(seller = app == "오토위니 셀러앱")
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            cases.forEach { area -> ProjectCaseCard(area) }
+                        }
+                    }
+                }
+            } else if (project.areas.isNotEmpty()) {
                 PortfolioSection("문제 해결 사례") {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         project.areas.forEach { area -> ProjectAreaCard(area, compact) }
@@ -168,7 +184,7 @@ private fun ProjectContent(
                 }
             }
 
-            if (project.screenTitles.isNotEmpty()) {
+            if (project.screenTitles.isNotEmpty() && project.id != "autowini-buyer") {
                 PortfolioSection("Screens") {
                     if (compact) {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -215,6 +231,65 @@ private fun ProjectContent(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ProjectCaseCard(area: ProjectArea) = PortfolioCard {
+    Text(area.title.substringAfter(" · "), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    ProjectCaseRow(CaseStage.Problem, area.description)
+    ProjectCaseRow(CaseStage.Solution, area.highlights.joinToString("\n"))
+    ProjectCaseRow(CaseStage.Outcome, area.achievements.joinToString("\n"))
+}
+
+private enum class CaseStage(val label: String) {
+    Problem("문제"),
+    Solution("해결"),
+    Outcome("결과"),
+}
+
+@Composable
+private fun ProjectCaseRow(stage: CaseStage, description: String) {
+    val colors = MaterialTheme.colorScheme
+    val (container, foreground) = when (stage) {
+        CaseStage.Problem -> colors.errorContainer to colors.onErrorContainer
+        CaseStage.Solution -> colors.primaryContainer to colors.onPrimaryContainer
+        CaseStage.Outcome -> colors.tertiaryContainer to colors.onTertiaryContainer
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+            modifier = Modifier.size(28.dp)
+                .background(container, RoundedCornerShape(8.dp))
+                .semantics { contentDescription = stage.label },
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(16.dp)) {
+                fun point(x: Float, y: Float) = Offset(x * size.width, y * size.height)
+                fun segment(x1: Float, y1: Float, x2: Float, y2: Float) =
+                    drawLine(foreground, point(x1, y1), point(x2, y2), 1.5.dp.toPx(), StrokeCap.Round)
+
+                when (stage) {
+                    CaseStage.Problem -> {
+                        segment(.5f, .12f, .92f, .87f)
+                        segment(.92f, .87f, .08f, .87f)
+                        segment(.08f, .87f, .5f, .12f)
+                        segment(.5f, .42f, .5f, .59f)
+                        drawCircle(foreground, .8.dp.toPx(), point(.5f, .73f))
+                    }
+                    CaseStage.Solution -> {
+                        segment(.12f, .5f, .84f, .5f)
+                        segment(.58f, .24f, .84f, .5f)
+                        segment(.84f, .5f, .58f, .76f)
+                    }
+                    CaseStage.Outcome -> {
+                        drawCircle(foreground, size.minDimension * .43f, style = Stroke(1.5.dp.toPx()))
+                        segment(.29f, .51f, .44f, .65f)
+                        segment(.44f, .65f, .72f, .36f)
+                    }
+                }
+            }
+        }
+        Text(description, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 25.sp)
     }
 }
 
