@@ -16,13 +16,17 @@ class PortfolioLocalDataSource {
                 company = "오토위니",
                 role = "Android Developer",
                 period = "2023.12 — Present",
-                description = "글로벌 중고차 거래 서비스의 성능과 구조를 개선하고, Compose 기반 영상·콘텐츠 경험을 개발합니다.",
+                description = "글로벌 중고차 거래 플랫폼 오토위니에서 Android 앱 개발을 담당하고 있습니다.\n\n" +
+                    "월간 활성 사용자(MAU) 28만 명 규모의 오토위니 바이어 앱을 운영하고 있습니다. " +
+                    "오토위니와 옥션위니의 셀러 앱에서는 판매자가 차량 사진과 동영상을 안정적으로 업로드하고 매물 등록까지 원활하게 마칠 수 있도록 등록 과정을 개선하고 있습니다.",
             ),
             ExperienceEntity(
                 company = "씨비파이낸셜솔루션",
                 role = "Android Developer",
                 period = "2021.09 — 2023.11",
-                description = "위치 기반 SNS와 금융상품 비교 앱의 설계, 출시, 운영 및 하이브리드 전환을 담당했습니다.",
+                description = "위치 기반 SNS 피카로카와 예적금 비교 서비스 저축하나로의 Android 앱 개발과 출시를 담당했습니다.\n\n" +
+                    "피카로카는 해외 사용자도 지도에서 주변 콘텐츠를 쉽게 탐색할 수 있도록 Google Maps를 적용하고 다국어 지원을 개선해 글로벌로 출시했습니다. " +
+                    "저축하나로는 금융 서비스의 보안 요구사항을 반영해 네이티브 앱으로 출시했고, 이후 상품 비교 화면을 앱 업데이트 없이도 변경할 수 있도록 하이브리드 구조로 전환했습니다.",
             ),
         ),
         projects = listOf(
@@ -30,7 +34,7 @@ class PortfolioLocalDataSource {
                 id = "autowini-buyer",
                 isCompanyProject = true,
                 name = "오토위니 바이어 · 셀러",
-                description = "자동차·트럭·중장비·부품의 글로벌 거래를 지원하는 바이어·셀러 Android 서비스입니다.",
+                description = "글로벌 중고차 거래 플랫폼의 Android 앱입니다. 바이어는 매물을 탐색하고, 셀러는 차량 사진과 영상을 등록해 매물을 관리합니다.",
                 tags = listOf("Kotlin", "Jetpack Compose", "Firebase Analytics", "App Links", "Multipart Upload"),
                 period = "2023.12 — 2026.04",
                 role = "바이어·셀러 Android 개발 · 레거시 개선 · 운영",
@@ -96,7 +100,7 @@ class PortfolioLocalDataSource {
                 id = "auctionwini",
                 isCompanyProject = true,
                 name = "옥션위니 바이어 · 셀러",
-                description = "글로벌 자동차 경매의 바이어 참여와 셀러 차량 등록을 지원하는 Android 서비스입니다.",
+                description = "중고차 경매 플랫폼의 Android 앱입니다. 바이어는 경매 차량을 탐색하고 입찰하며, 셀러는 경매에 차량을 출품합니다.",
                 tags = listOf("Kotlin", "Jetpack Compose", "Hilt", "Multi-module", "MVI", "Media3"),
                 period = "2024.08 — 2026.01",
                 role = "바이어·셀러 Android 개발",
@@ -110,36 +114,36 @@ class PortfolioLocalDataSource {
                 ),
                 areas = listOf(
                     ProjectAreaEntity(
-                        title = "Auctionwini 바이어앱 · Compose 네이티브 전환",
+                        title = "Auctionwini 바이어앱 · 첫 화면의 흰 화면을 줄이기 위한 Compose 전환",
                         period = "2024.08 — 2025.07",
-                        description = "Java·WebView 중심의 메인 화면은 해외 환경에서 진입에 최대 10초가 걸렸고, 화면과 기능의 결합도가 높아 작은 변경도 넓은 범위에 영향을 주었습니다. 운영을 멈추지 않고 구조를 전환해야 했습니다.",
+                        description = "옥션위니 바이어 앱은 Java와 XML 기반으로 운영되고 있었고, 메인 화면은 WebView로 표시했습니다. 앱을 열어도 콘텐츠가 나타나기까지 시간이 오래 걸렸고, 그동안 흰 화면이 계속 보였습니다. 바이어가 앱에 들어와 경매 차량을 탐색하기까지 기다려야 한다는 점이 개선의 출발점이었습니다.",
                         highlights = listOf(
-                            "WebView 기반 메인 화면의 Compose 네이티브 전환 주도",
+                            "서비스 운영을 이어가면서 전환할 수 있도록 기존 코드와 Compose UI가 함께 동작하는 구조를 유지했습니다.",
+                            "먼저 메인 화면을 구역별로 나눠 Compose를 적용하고, 이후 리스트 → 로그인·회원가입 → 상세 화면 순으로 전환 범위를 넓혔습니다.",
                             "기능·책임 기준 멀티모듈과 의존성 방향 설계",
                             "Hilt와 UiState·Intent 중심 MVI 적용",
                             "FCM 독립 모듈화와 Java 코드 Kotlin 마이그레이션",
-                            "API 응답·UI 모델 단순화와 점진적 마이그레이션",
+                            "API 응답·UI 모델 단순화",
                         ),
                         achievements = listOf(
-                            "해외 환경 화면 진입 시간 10초에서 2초로 약 80% 단축",
+                            "메인 화면을 Compose로 전환한 뒤, 해외 환경에서 화면 진입 시간이 약 10초에서 2초로 줄었습니다.",
                             "Compose 네이티브 UI 전환으로 화면 응답성 개선",
                             "멀티모듈 구조로 변경 영향 범위와 레거시 의존성 축소",
                         ),
                     ),
                     ProjectAreaEntity(
-                        title = "Auctionwini 바이어앱 · Shorts형 영상 탐색",
+                        title = "Auctionwini 바이어앱 · 현재 영상만 재생하는 Shorts 피드",
                         period = "2025.10 — 2026.01",
-                        description = "여러 영상이 연속되는 피드에서 페이지마다 Player를 생성하면 초기 버퍼링과 메모리 사용이 커졌습니다. 현재 영상만 안정적으로 재생하면서 다음 영상은 빠르게 준비해야 했습니다.",
+                        description = "경매 차량을 영상으로 빠르게 둘러볼 수 있도록 세로 스와이프 피드를 구현했습니다. 영상을 넘길 때마다 재생 준비를 시작하면 대기 시간이 길어지고, 여러 영상을 동시에 준비하면 네트워크와 메모리 부담이 커집니다. 현재 영상만 재생하면서 다음 영상을 미리 준비할 수 있도록 범위를 정했습니다.",
                         highlights = listOf(
-                            "VerticalPager와 Media3 기반 단일 포커스 재생 구조 설계",
-                            "페이지·Compose 생명주기에 맞춘 재생과 리소스 해제 제어",
-                            "인접 영상 사전 로딩과 Player 인스턴스 재사용",
-                            "재생·체류·완주율·반응·상세 이동 이벤트 수집 설계",
+                            "VerticalPager의 currentPage로 재생할 영상을 판단했습니다. beyondViewportPageCount = 1로 앞뒤 한 페이지를 미리 구성해 인접 영상의 재생을 준비했습니다.",
+                            "remember로 재구성 중 ExoPlayer 인스턴스를 유지하고, 페이지가 컴포지션에서 제거되면 DisposableEffect에서 플레이어를 해제했습니다. 앱이 백그라운드로 전환되면 재생을 멈추고 시청 데이터를 정산했습니다.",
+                            "느린 네트워크에서도 빠르게 재생을 시작할 수 있도록 DefaultLoadControl에서 첫 재생 버퍼를 1초, 버퍼링 후 재개에 필요한 버퍼를 1.5초로 설정했습니다.",
+                            "일시정지를 포함한 노출 시간과 실제 재생 시간을 따로 집계했습니다. 완주 여부, 반응, 차량 상세 이동도 이벤트로 기록했습니다.",
                         ),
                         achievements = listOf(
-                            "빠른 페이지 전환과 안정적인 단일 영상 재생 경험 구축",
-                            "불필요한 플레이어 생성과 메모리 사용 최소화",
-                            "영상 노출부터 차량 상세 전환까지 측정 가능한 분석 체계 확보",
+                            "스와이프할 때 현재 영상만 재생하고, 인접 영상만 준비해 네트워크와 메모리 사용 범위를 제한했습니다.",
+                            "영상이 얼마나 노출되고 재생됐는지, 시청이 차량 상세 탐색으로 이어졌는지 확인할 수 있게 됐습니다.",
                         ),
                     ),
                     ProjectAreaEntity(
