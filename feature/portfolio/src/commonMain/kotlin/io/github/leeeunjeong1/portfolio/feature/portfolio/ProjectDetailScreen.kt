@@ -25,6 +25,10 @@ import io.github.leeeunjeong1.portfolio.core.model.Project
 import io.github.leeeunjeong1.portfolio.core.model.ProjectArea
 import io.github.leeeunjeong1.portfolio.core.model.ProjectChallenge
 import io.github.leeeunjeong1.portfolio.feature.portfolio.component.AutowiniScreenshots
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.AuctionwiniScreenshots
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.PicALocaScreenshot
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.SavingsScreenshots
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.SideProjectScreenshots
 
 @Composable
 fun ProjectDetailScreen(
@@ -122,6 +126,7 @@ private fun ProjectContent(
     modifier: Modifier = Modifier,
 ) {
     val uriHandler = LocalUriHandler.current
+    val hasAppSections = project.id == "autowini-buyer" || project.id == "auctionwini"
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -167,10 +172,14 @@ private fun ProjectContent(
                 }
             }
 
-            if (project.id == "autowini-buyer") {
+            if (hasAppSections && project.areas.isNotEmpty()) {
                 project.areas.groupBy { it.title.substringBefore(" · ") }.forEach { (app, cases) ->
                     PortfolioSection(app) {
-                        AutowiniScreenshots(seller = app == "오토위니 셀러앱")
+                        if (project.id == "autowini-buyer") {
+                            AutowiniScreenshots(seller = app == "오토위니 셀러앱")
+                        } else {
+                            AuctionwiniScreenshots(seller = app == "옥션위니 셀러앱")
+                        }
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             cases.forEach { area -> ProjectCaseCard(area) }
                         }
@@ -184,7 +193,21 @@ private fun ProjectContent(
                 }
             }
 
-            if (project.screenTitles.isNotEmpty() && project.id != "autowini-buyer") {
+            if (project.id == "picaloca") {
+                PortfolioSection("앱 화면") {
+                    PicALocaScreenshot()
+                }
+            }
+
+            if (project.id == "savings-platform") {
+                PortfolioSection("앱 화면") { SavingsScreenshots() }
+            }
+
+            if (!project.isCompanyProject) {
+                SideProjectScreenshots(project.id)
+            }
+
+            if (project.isCompanyProject && project.screenTitles.isNotEmpty() && !hasAppSections) {
                 PortfolioSection("Screens") {
                     if (compact) {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -215,9 +238,20 @@ private fun ProjectContent(
             }
 
             if (project.challenges.isNotEmpty() && project.areas.isEmpty()) {
-                PortfolioSection("기술적 고민과 개선") {
+                PortfolioSection(if (project.isCompanyProject) "기술적 고민과 개선" else "구현 과정") {
                     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                        project.challenges.forEach { challenge -> ChallengeCard(challenge) }
+                        project.challenges.forEach { challenge ->
+                            if (project.isCompanyProject) {
+                                ChallengeCard(challenge)
+                            } else {
+                                PortfolioCard {
+                                    Text(challenge.title, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                                    ProjectCaseRow(CaseStage.Problem, challenge.problem)
+                                    ProjectCaseRow(CaseStage.Solution, challenge.solution)
+                                    ProjectCaseRow(CaseStage.Outcome, challenge.result)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -237,6 +271,9 @@ private fun ProjectContent(
 @Composable
 private fun ProjectCaseCard(area: ProjectArea) = PortfolioCard {
     Text(area.title.substringAfter(" · "), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    if (area.period.isNotBlank()) {
+        Text(area.period, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
     ProjectCaseRow(CaseStage.Problem, area.description)
     ProjectCaseRow(CaseStage.Solution, area.highlights.joinToString("\n"))
     ProjectCaseRow(CaseStage.Outcome, area.achievements.joinToString("\n"))
