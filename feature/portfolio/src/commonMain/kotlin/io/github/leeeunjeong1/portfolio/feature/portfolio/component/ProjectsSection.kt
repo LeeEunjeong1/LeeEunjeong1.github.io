@@ -1,5 +1,6 @@
 package io.github.leeeunjeong1.portfolio.feature.portfolio.component
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -8,13 +9,22 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import io.github.leeeunjeong1.portfolio.core.designsystem.component.PortfolioCard
 import io.github.leeeunjeong1.portfolio.core.designsystem.component.PortfolioSection
 import io.github.leeeunjeong1.portfolio.core.model.Project
+import io.github.leeeunjeong1.portfolio.feature.portfolio.resources.*
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.imageResource
 
 @Composable
 fun ProjectsSection(
@@ -97,7 +107,10 @@ private fun ProjectGroup(
 @Composable
 private fun ProjectCard(project: Project, onClick: () -> Unit) = PortfolioCard {
     Text(project.period, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-    Text(project.name, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        ProjectIcon(project)
+        Text(project.name, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+    }
     Text(project.description, lineHeight = 25.sp)
     Text(project.tags.joinToString("  ·  "), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
     TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp)) {
@@ -112,6 +125,8 @@ private fun CompactProjectCard(project: Project, onClick: () -> Unit) {
         shape = RoundedCornerShape(14.dp),
     ) {
         TextButton(onClick = onClick, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
+            ProjectIcon(project, small = true)
+            Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(project.name, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Text(
@@ -120,6 +135,66 @@ private fun CompactProjectCard(project: Project, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun ProjectIcon(project: Project, small: Boolean = false) {
+    val icons = when (project.id) {
+        "autowini-buyer" -> listOf(Res.drawable.project_icon_auto, Res.drawable.project_icon_auto_pro)
+        "auctionwini" -> listOf(Res.drawable.project_icon_auction, Res.drawable.project_icon_auction_pro)
+        "pp" -> listOf(Res.drawable.project_icon_pp)
+        "moazip" -> listOf(Res.drawable.project_icon_moazip)
+        "picaloca" -> listOf(Res.drawable.project_icon_picaloca)
+        "savings-platform" -> listOf(Res.drawable.project_icon_savings)
+        "gptalk" -> listOf(Res.drawable.project_icon_gptalk)
+        "firetalk" -> listOf(Res.drawable.project_icon_firetalk)
+        "harry-potter-spells" -> listOf(Res.drawable.project_icon_spells)
+        "gual" -> listOf(Res.drawable.project_icon_gual)
+        "ycheck" -> listOf(Res.drawable.project_icon_ycheck)
+        else -> emptyList()
+    }
+    if (icons.isNotEmpty()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            icons.forEach { icon ->
+                Image(
+                    painter = if (icon == Res.drawable.project_icon_savings) {
+                        val bitmap = imageResource(icon)
+                        if (bitmap.width >= 541 && bitmap.height >= 1323) {
+                            BitmapPainter(
+                                image = bitmap,
+                                srcOffset = IntOffset(415, 1197),
+                                srcSize = IntSize(126, 126),
+                            )
+                        } else {
+                            BitmapPainter(bitmap)
+                        }
+                    } else {
+                        painterResource(icon)
+                    },
+                    contentDescription = null,
+                    modifier = Modifier.size(if (small) 30.dp else if (icons.size > 1) 34.dp else 40.dp)
+                        .clip(RoundedCornerShape(9.dp)),
+                )
+            }
+        }
+        return
+    }
+
+    val mark = when (project.id) {
+        "kmp-portfolio" -> "EJ"
+        else -> project.name.take(2).uppercase()
+    }
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.size(if (small) 30.dp else 40.dp).clearAndSetSemantics {},
+        shape = RoundedCornerShape(if (small) 8.dp else 11.dp),
+        color = if (project.isCompanyProject) colors.primaryContainer else colors.tertiaryContainer,
+        contentColor = if (project.isCompanyProject) colors.onPrimaryContainer else colors.onTertiaryContainer,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(mark, fontSize = if (small) 11.sp else 14.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
