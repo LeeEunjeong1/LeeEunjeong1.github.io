@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,6 +23,15 @@ fun ExperienceSection(experiences: List<Experience>) = PortfolioSection("Experie
                 Text(item.company, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                 Text(item.role, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .64f))
                 Text(item.description, lineHeight = 25.sp)
+                if (item.videos.isNotEmpty()) {
+                    val uriHandler = LocalUriHandler.current
+                    Text("관련 영상 · 한국핀테크지원센터", fontWeight = FontWeight.SemiBold)
+                    item.videos.forEach { video ->
+                        TextButton(onClick = { uriHandler.openUri(video.url) }) {
+                            Text("${video.title} · YouTube ↗")
+                        }
+                    }
+                }
             }
         }
     }

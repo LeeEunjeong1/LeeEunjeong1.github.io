@@ -18,7 +18,10 @@ internal data class ExperienceEntity(
     val role: String,
     val period: String,
     val description: String,
+    val videos: List<ExperienceVideoEntity> = emptyList(),
 )
+
+internal data class ExperienceVideoEntity(val title: String, val url: String)
 
 internal data class ProjectEntity(
     val id: String,
