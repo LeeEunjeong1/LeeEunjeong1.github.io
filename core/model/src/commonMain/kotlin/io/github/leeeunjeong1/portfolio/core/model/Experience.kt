@@ -5,4 +5,7 @@ data class Experience(
     val role: String,
     val period: String,
     val description: String,
+    val videos: List<ExperienceVideo> = emptyList(),
 )
+
+data class ExperienceVideo(val title: String, val url: String)

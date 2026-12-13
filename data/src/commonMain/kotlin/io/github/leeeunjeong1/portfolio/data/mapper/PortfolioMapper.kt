@@ -14,7 +14,11 @@ internal fun PortfolioEntity.toModel() = Portfolio(
     introduction = introduction,
     about = about,
     skills = skills,
-    experiences = experiences.map { Experience(it.company, it.role, it.period, it.description) },
+    experiences = experiences.map {
+        Experience(it.company, it.role, it.period, it.description, it.videos.map { video ->
+            io.github.leeeunjeong1.portfolio.core.model.ExperienceVideo(video.title, video.url)
+        })
+    },
     projects = projects.map {
         Project(
             id = it.id,

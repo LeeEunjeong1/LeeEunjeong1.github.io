@@ -27,6 +27,10 @@ class PortfolioLocalDataSource {
                 description = "핀테크 스타트업에서 2개의 앱을 플레이스토어에 직접 출시 및 운영했습니다.\n\n" +
                     "위치 기반 SNS 피카로카를 개발하며 해외 사용자도 지도에서 주변 콘텐츠를 쉽게 탐색할 수 있도록 Google Maps를 적용하고 다국어 지원을 개선해 글로벌로 출시했습니다. " +
                     "예적금 비교 서비스 저축하나로에 보안 요구사항을 반영해 네이티브 앱으로 출시했고, 이후 상품 비교 화면을 앱 업데이트 없이도 변경할 수 있도록 하이브리드 구조로 전환했습니다.",
+                videos = listOf(
+                    ExperienceVideoEntity("2021 핀테크 인턴십 코스 소개", "https://www.youtube.com/watch?v=rq14e6KLd3w"),
+                    ExperienceVideoEntity("CB파이낸셜솔루션 대표 인터뷰", "https://www.youtube.com/watch?v=iY0S4yLAY2o"),
+                ),
             ),
         ),
         projects = listOf(
