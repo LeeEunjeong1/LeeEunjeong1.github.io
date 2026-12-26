@@ -1,5 +1,6 @@
 package io.github.leeeunjeong1.portfolio.feature.portfolio
 
+import io.github.leeeunjeong1.portfolio.feature.portfolio.component.isAutomation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -8,6 +9,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -40,10 +44,18 @@ fun ProjectDetailScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = maxWidth < 840.dp
         Row(Modifier.fillMaxSize()) {
+            val contentScroll = key(project.id) { rememberScrollState() }
             if (!compact) {
-                ProjectNavigation(projects, project.id, onProjectClick, onBack)
+                val scope = rememberCoroutineScope()
+                ProjectNavigation(projects, project.id, onProjectClick = { id ->
+                    if (id == project.id) {
+                        scope.launch { contentScroll.scrollTo(0) }
+                    } else {
+                        onProjectClick(id)
+                    }
+                }, onBack = onBack)
             }
-            ProjectContent(project, compact, onBack, Modifier.weight(1f))
+            ProjectContent(project, compact, onBack, Modifier.weight(1f).verticalScroll(contentScroll))
         }
     }
 }
@@ -71,7 +83,14 @@ private fun ProjectNavigation(
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
         ProjectNavigationGroup(
             title = "회사 프로젝트",
-            projects = projects.filter(Project::isCompanyProject),
+            projects = projects.filter { it.isCompanyProject && !it.isAutomation },
+            selectedProjectId = selectedProjectId,
+            onProjectClick = onProjectClick,
+        )
+        HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        ProjectNavigationGroup(
+            title = "Engineering & Automation",
+            projects = projects.filter(Project::isAutomation),
             selectedProjectId = selectedProjectId,
             onProjectClick = onProjectClick,
         )
@@ -128,7 +147,7 @@ private fun ProjectContent(
     val uriHandler = LocalUriHandler.current
     val hasAppSections = project.id == "autowini-buyer" || project.id == "auctionwini"
     Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
@@ -172,6 +191,10 @@ private fun ProjectContent(
                 }
             }
 
+            when (project.id) {
+                "mobile-qa" -> CoverageSummary()
+                "android-delivery" -> DeliverySummary()
+            }
             if (hasAppSections && project.areas.isNotEmpty()) {
                 project.areas.groupBy { it.title.substringBefore(" · ") }.forEach { (app, cases) ->
                     PortfolioSection(app) {
@@ -389,5 +412,36 @@ private fun ChallengeCard(challenge: ProjectChallenge) = PortfolioCard {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 26.sp,
         )
+    }
+}
+
+@Composable
+private fun CoverageSummary() = PortfolioSection("7개 영역 · 92개 검증 단계") {
+    val steps = listOf("메인" to 11, "로그인" to 10, "차량 목록" to 23, "검색" to 12,
+        "매물 상세" to 12, "메뉴" to 12, "My Wini" to 12)
+    PortfolioCard {
+        steps.forEach { (name, count) ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(name, Modifier.width(80.dp), fontWeight = FontWeight.SemiBold)
+                Box(Modifier.weight(1f).height(9.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = .1f), RoundedCornerShape(50))) {
+                    Box(Modifier.fillMaxWidth(count / 23f).fillMaxHeight().background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50)))
+                }
+                Text(count.toString(), Modifier.width(28.dp), fontWeight = FontWeight.Bold)
+            }
+        }
+        Text("테스트 명세 기준입니다. 로그인 10단계 중 한 단계는 iOS에서만 실행하며, 기기와 앱 상태에 따라 실행 범위가 달라집니다.",
+            lineHeight = 23.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun DeliverySummary() = PortfolioSection("빌드 이후 달라진 과정") {
+    PortfolioCard {
+        Text("기존  ·  Jenkins", fontWeight = FontWeight.Bold)
+        Text("APK 빌드 → 개발자가 파일 확인 → 메신저로 전달 · 내부 테스트 수동 등록", lineHeight = 26.sp)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Text("개선  ·  Bitbucket Pipelines", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        Text("QA용 APK → Firebase App Distribution → 테스터에게 전달", lineHeight = 26.sp)
+        Text("내부 테스트 빌드 → Fastlane → Google Play 내부 테스트 트랙", lineHeight = 26.sp)
     }
 }

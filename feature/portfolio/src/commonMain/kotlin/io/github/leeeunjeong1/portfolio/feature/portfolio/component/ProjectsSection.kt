@@ -26,13 +26,16 @@ import io.github.leeeunjeong1.portfolio.feature.portfolio.resources.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.imageResource
 
+internal val Project.isAutomation: Boolean
+    get() = id == "mobile-qa" || id == "android-delivery"
+
 @Composable
 fun ProjectsSection(
     projects: List<Project>,
     compact: Boolean,
     onProjectClick: (String) -> Unit,
 ) = PortfolioSection("Projects") {
-    val companyProjects = projects.filter(Project::isCompanyProject)
+    val companyProjects = projects.filter { it.isCompanyProject && !it.isAutomation }
     val personalProjects = projects.filterNot(Project::isCompanyProject)
 
     ProjectGroup(
@@ -43,6 +46,17 @@ fun ProjectsSection(
         onProjectClick = onProjectClick,
     )
 
+    Spacer(Modifier.height(36.dp))
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Spacer(Modifier.height(36.dp))
+
+    ProjectGroup(
+        title = "Engineering & Automation",
+        description = "앱을 검증하고 테스트 버전을 전달하는 과정에서 줄인 수작업",
+        projects = projects.filter(Project::isAutomation),
+        compact = compact,
+        onProjectClick = onProjectClick,
+    )
     Spacer(Modifier.height(36.dp))
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Spacer(Modifier.height(36.dp))
@@ -184,6 +198,8 @@ private fun ProjectIcon(project: Project, small: Boolean = false) {
 
     val mark = when (project.id) {
         "kmp-portfolio" -> "EJ"
+        "mobile-qa" -> "QA"
+        "android-delivery" -> "CI"
         else -> project.name.take(2).uppercase()
     }
     val colors = MaterialTheme.colorScheme

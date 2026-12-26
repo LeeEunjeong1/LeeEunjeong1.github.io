@@ -35,6 +35,12 @@ fun HeroSection(portfolio: Portfolio, compact: Boolean) {
             lineHeight = 29.sp,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = .72f),
         )
+        Text(
+            "오토위니 바이어 MAU 28만  ·  옥션위니 메인 진입 시간 80% 단축",
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold,
+            lineHeight = 25.sp,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { uriHandler.openUri(portfolio.links.github) }) { Text("GitHub") }
             OutlinedButton(onClick = { uriHandler.openUri(portfolio.links.blog) }) { Text("Tistory") }

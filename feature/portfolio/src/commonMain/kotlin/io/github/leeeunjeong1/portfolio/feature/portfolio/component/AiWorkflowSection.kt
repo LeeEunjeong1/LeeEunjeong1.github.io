@@ -18,10 +18,10 @@ private val workflows = listOf(
         "CLAUDE.md, AGENTS.md, POLICY.md에 프로젝트 구조, 코드 작성 규칙, 작업 정책을 정리해 AI 코딩 도구가 참고하도록 구성",
     "반복 릴리즈 작업 자동화" to
         "릴리즈 노트 작성, 버전 업데이트, 릴리즈 이슈 생성을 Skills로 만들어 정해진 절차를 반복 실행하도록 구성",
-    "Figma MCP로 UI 구현 지원" to
+    "Figma MCP로 화면 구현" to
         "Figma의 레이아웃, 간격, 컴포넌트 정보를 가져와 Compose UI 구현에 활용",
-    "Artemis로 실기기 QA 자동화" to
-        "개발한 기능의 주요 사용자 흐름을 Android 실기기에서 테스트하고 반복 확인이 필요한 시나리오를 자동화",
+    "Claude Code로 점검 스크립트 작성" to
+        "Appium 스크립트 초안을 작성한 뒤 기기에서 잘못 찾은 요소를 수정하고, 기대값을 일부러 바꿔 실패를 감지하는지 확인",
 )
 
 @Composable
