@@ -15,6 +15,16 @@ import io.github.leeeunjeong1.portfolio.core.designsystem.component.PortfolioSec
 
 @Composable
 fun SkillsSection(skills: List<String>) = PortfolioSection("Tech stack") {
+    val personal = setOf("Kotlin Multiplatform", "Compose Multiplatform", "Wasm")
+    val automation = setOf("Appium", "Node.js", "Bitbucket Pipelines", "Fastlane")
+    SkillGroup("Android 실무", skills.filterNot { it in personal || it in automation })
+    SkillGroup("테스트와 배포", skills.filter { it in automation })
+    SkillGroup("개인 프로젝트", skills.filter { it in personal })
+}
+
+@Composable
+private fun SkillGroup(title: String, skills: List<String>) {
+    Text(title, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 10.dp))
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
