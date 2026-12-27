@@ -37,14 +37,14 @@ fun PortfolioScreen(
                 PortfolioHeader(darkMode = state.darkMode, onToggleTheme = onToggleTheme)
                 HeroSection(portfolio = state.portfolio, compact = compact)
                 AboutSection(state.portfolio.about)
-                SkillsSection(state.portfolio.skills)
-                AiWorkflowSection(compact)
                 ExperienceSection(state.portfolio.experiences)
                 ProjectsSection(
                     projects = state.portfolio.projects,
                     compact = compact,
                     onProjectClick = onProjectClick,
                 )
+                AiWorkflowSection(compact)
+                SkillsSection(state.portfolio.skills)
                 ContactSection(state.portfolio.links.email)
                 PortfolioFooter()
             }
