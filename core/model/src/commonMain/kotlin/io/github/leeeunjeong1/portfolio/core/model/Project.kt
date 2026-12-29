@@ -26,7 +26,10 @@ data class ProjectArea(
     val description: String,
     val highlights: List<String>,
     val achievements: List<String>,
+    val flows: List<ProjectFlow> = emptyList(),
 )
+
+data class ProjectFlow(val label: String, val steps: String)
 
 data class ProjectChallenge(
     val title: String,

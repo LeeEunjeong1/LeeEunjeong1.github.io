@@ -6,6 +6,7 @@ import io.github.leeeunjeong1.portfolio.core.model.PortfolioLinks
 import io.github.leeeunjeong1.portfolio.core.model.Project
 import io.github.leeeunjeong1.portfolio.core.model.ProjectArea
 import io.github.leeeunjeong1.portfolio.core.model.ProjectChallenge
+import io.github.leeeunjeong1.portfolio.core.model.ProjectFlow
 import io.github.leeeunjeong1.portfolio.data.local.PortfolioEntity
 
 internal fun PortfolioEntity.toModel() = Portfolio(
@@ -33,7 +34,9 @@ internal fun PortfolioEntity.toModel() = Portfolio(
             overview = it.overview,
             highlights = it.highlights,
             areas = it.areas.map { area ->
-                ProjectArea(area.title, area.period, area.description, area.highlights, area.achievements)
+                ProjectArea(area.title, area.period, area.description, area.highlights, area.achievements, area.flows.map { flow ->
+                    ProjectFlow(flow.label, flow.steps)
+                })
             },
             screenTitles = it.screenTitles,
             challenges = it.challenges.map { challenge ->

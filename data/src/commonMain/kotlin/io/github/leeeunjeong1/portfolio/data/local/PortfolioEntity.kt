@@ -49,7 +49,10 @@ internal data class ProjectAreaEntity(
     val description: String,
     val highlights: List<String>,
     val achievements: List<String>,
+    val flows: List<ProjectFlowEntity> = emptyList(),
 )
+
+internal data class ProjectFlowEntity(val label: String, val steps: String)
 
 internal data class ProjectChallengeEntity(
     val title: String,

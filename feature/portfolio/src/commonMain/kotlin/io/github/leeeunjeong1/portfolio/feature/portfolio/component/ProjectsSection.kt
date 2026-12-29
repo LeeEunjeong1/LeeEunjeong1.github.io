@@ -200,6 +200,7 @@ private fun ProjectIcon(project: Project, small: Boolean = false) {
         "kmp-portfolio" -> "EJ"
         "mobile-qa" -> "QA"
         "android-delivery" -> "CI"
+        "santa-party" -> "SP"
         else -> project.name.take(2).uppercase()
     }
     val colors = MaterialTheme.colorScheme
