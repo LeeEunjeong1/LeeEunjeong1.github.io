@@ -1,7 +1,7 @@
 package io.github.leeeunjeong1.portfolio.data.local
 
 internal fun publicRequestAuthentication() = ProjectAreaEntity(
-    title = "오토위니 바이어앱 · 로그인이 만료됐는데 왜 앱 실행까지 막혔을까?",
+    title = "오토위니 바이어앱 · 만료된 토큰으로 인한 앱 진입 장애 해결",
     period = "",
     description = "앱을 열면 스플래시 화면에서 더 이상 진행되지 않았습니다. 로그인 없이도 가능한 버전 확인 요청에 만료된 액세스 토큰이 붙어 401 응답이 돌아왔습니다.",
     highlights = listOf(
@@ -19,7 +19,7 @@ internal fun publicRequestAuthentication() = ProjectAreaEntity(
 )
 
 internal fun nullableVehicleResponse() = ProjectAreaEntity(
-    title = "오토위니 바이어앱 · Kotlin의 Non-null 필드에서 왜 NPE가 났을까?",
+    title = "오토위니 바이어앱 · Non-null 필드의 NullPointerException 해결",
     period = "",
     description = "차량을 찜한 뒤 상태만 바꾸려고 data class의 copy()를 호출하자 앱이 종료됐습니다. 체크리포트에서도 하위 데이터가 빠진 차량을 열면 크래시가 발생했습니다.",
     highlights = listOf(
@@ -33,7 +33,7 @@ internal fun nullableVehicleResponse() = ProjectAreaEntity(
 )
 
 internal fun multipartVideoUpload() = ProjectAreaEntity(
-    title = "오토위니 셀러앱 · 대용량 영상 업로드에서 동시 전송 수를 제한한 이유",
+    title = "오토위니 셀러앱 · 대용량 영상 분할 업로드와 동시 전송 제한",
     period = "2026.06",
     description = "전송 막바지에 오류가 나면 판매자가 영상 전체를 다시 보내야 합니다. 파일을 나누더라도 모든 파트를 한꺼번에 읽고 보내면 메모리와 네트워크 부담이 커집니다.",
     highlights = listOf(
@@ -52,7 +52,7 @@ internal fun multipartVideoUpload() = ProjectAreaEntity(
 )
 
 internal fun videoDecoderFallback() = ProjectAreaEntity(
-    title = "오토위니 바이어앱 · 같은 영상이 일부 단말에서만 재생되지 않는다면?",
+    title = "오토위니 바이어앱 · 단말별 영상 디코딩 실패 대응",
     period = "2026.05 — 2026.09",
     description = "영상 재생은 단말의 디코더에 의존합니다. 같은 차량 영상도 단말이 디코딩하지 못하면 바이어는 차량 상태를 확인할 수 없습니다.",
     highlights = listOf(

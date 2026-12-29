@@ -56,7 +56,7 @@ class PortfolioLocalDataSource {
                     nullableVehicleResponse(),
                     videoDecoderFallback(),
                     ProjectAreaEntity(
-                        title = "오토위니 바이어앱 · 운영 중인 화면을 하나씩 Compose로 옮기기",
+                        title = "오토위니 바이어앱 · 운영 중인 화면의 단계적 Compose 전환",
                         period = "",
                         description = "서비스를 계속 운영해야 해서 XML 화면을 한꺼번에 교체하기 어려웠습니다.",
                         highlights = listOf(
@@ -76,9 +76,9 @@ class PortfolioLocalDataSource {
                         achievements = listOf("초기 설정 화면에 공통 상태 관리 방식을 적용하고 언어에 따라 배치 방향을 전환"),
                     ),
                     ProjectAreaEntity(
-                        title = "오토위니 바이어앱 · 탐색과 구매를 구분해 측정하기",
+                        title = "오토위니 바이어앱 · 탐색·구매 단계별 행동 측정",
                         period = "",
-                        description = "목록을 열어 본 사용자와 실제로 차량을 구매한 사용자를 구분하려면 어떤 행동을 기록해야 할까?",
+                        description = "목록을 열어 본 사용자와 실제로 차량을 구매한 사용자를 구분할 수 있는 행동 기준이 필요했습니다.",
                         highlights = listOf(
                             "차량 탐색 → 매물 상세 조회 → 구매 전환을 각각 별도의 Firebase Analytics 이벤트로 정의",
                             "목록에서 차량을 찾는 단계와 상세 조회 후 구매를 결정하는 단계를 나눠 비교할 수 있도록 각 행동이 발생할 때 기록",
@@ -143,7 +143,7 @@ class PortfolioLocalDataSource {
                 ),
                 areas = listOf(
                     ProjectAreaEntity(
-                        title = "옥션위니 바이어앱 · 앱 전체가 아니라 경매 메인부터 바꾼 이유",
+                        title = "옥션위니 바이어앱 · 경매 메인 화면의 Compose 네이티브 전환",
                         period = "2024.07 — 2025.07",
                         description = "WebView가 경매 콘텐츠를 불러오는 동안 사용자는 흰 화면을 보며 기다렸습니다. VPN을 연결하고 직접 재보니 메인 화면에 진입하기까지 약 10초가 걸렸습니다. 운영 중인 앱 전체를 교체하지 않고 대기가 발생하는 메인부터 바꾸기로 했습니다.",
                         highlights = listOf(
@@ -158,7 +158,7 @@ class PortfolioLocalDataSource {
                         ),
                     ),
                     ProjectAreaEntity(
-                        title = "옥션위니 바이어앱 · 스와이프와 앱 전환에 맞춰 영상 제어하기",
+                        title = "옥션위니 바이어앱 · 숏폼 영상의 재생과 리소스 관리",
                         period = "2026.01 — 2026.03",
                         description = "바이어가 차량 상태를 비교하며 영상을 빠르게 넘길 때마다 로딩을 기다려야 했습니다. 그렇다고 여러 영상을 동시에 재생하면 메모리와 네트워크 사용량이 늘어납니다.",
                         highlights = listOf(
@@ -269,7 +269,7 @@ class PortfolioLocalDataSource {
                         result = "화면과 Firebase 구현을 분리하고, 기능별 변경 범위를 줄일 수 있도록 구성",
                     ),
                     ProjectChallengeEntity(
-                        title = "저장된 예산을 유지하면서 데이터 구조 바꾸기",
+                        title = "예산 데이터 구조 변경과 이전 기록 호환",
                         problem = "처음에는 지출 예산과 저축을 한 목록에 저장해, 이번 달에 얼마를 저축할 수 있는지 따로 계산하기 어려웠음",
                         solution = "예산과 저축을 별도 필드로 분리해 저장\n이전 구조로 저장된 문서는 읽을 때 항목 이름을 기준으로 예산과 저축으로 나눠 변환\n이번 달 계획이 없으면 지난달 계획을 불러와 이어서 수정",
                         result = "이전 구조로 저장한 예산도 새 화면에서 조회하고, 매달 같은 항목을 다시 입력하지 않도록 구성\n이름으로 구분하므로 저축 키워드가 없는 이전 항목은 예산으로 분류되는 한계가 있음",

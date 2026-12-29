@@ -1,7 +1,7 @@
 package io.github.leeeunjeong1.portfolio.data.local
 
 internal fun auctionPagination() = ProjectAreaEntity(
-    title = "옥션위니 바이어앱 · 무한 스크롤에서 다음 페이지를 두 번 요청하지 않으려면?",
+    title = "옥션위니 바이어앱 · 무한 스크롤의 중복 요청 방지",
     period = "",
     description = "입찰 내역 목록의 끝에 도달했을 때 이전 요청이 아직 진행 중일 수 있습니다. 마지막 항목이 보인다는 사실만으로는 다음 페이지가 남아 있는지도 알 수 없습니다.",
     highlights = listOf(
@@ -14,12 +14,12 @@ internal fun auctionPagination() = ProjectAreaEntity(
     ),
     flows = listOf(
         ProjectFlowEntity("화면", "목록 끝 도달 → derivedStateOf → snapshotFlow·filter → 다음 페이지 이벤트"),
-        ProjectFlowEntity("ViewModel", "로딩 중인가? → 남은 항목이 있는가? → 둘 다 통과하면 요청"),
+        ProjectFlowEntity("ViewModel", "로딩 상태 확인 → 남은 항목 확인 → 요청"),
     ),
 )
 
 internal fun youtubePlayerLifecycle() = ProjectAreaEntity(
-    title = "옥션위니 바이어앱 · Compose 화면이 사라질 때 YouTube 플레이어는 누가 정리할까?",
+    title = "옥션위니 바이어앱 · Compose 생명주기에 맞춘 YouTube 플레이어 해제",
     period = "",
     description = "기존 Android View인 YouTubePlayerView를 Compose에 연결한 화면에서 크래시가 발생했습니다. AndroidView에서 플레이어를 만들기만 하고, 화면이 사라질 때 정리하는 코드가 없었습니다. Activity가 살아 있어도 영상 UI는 먼저 사라질 수 있어, 화면이 다시 그려질 때와 완전히 사라질 때를 구분해야 했습니다.",
     highlights = listOf(

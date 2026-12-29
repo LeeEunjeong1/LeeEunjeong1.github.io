@@ -16,7 +16,7 @@ internal fun mobileQaProject() = ProjectEntity(
     challenges = emptyList(),
     areas = listOf(
         ProjectAreaEntity(
-            title = "같은 동작을 서로 다른 화면에서 찾기",
+            title = "Android·iOS 플랫폼별 화면 요소 탐색",
             period = "01  /  Android · iOS",
             description = "Android의 일부 Compose 아이콘에는 식별자가 없었고, iOS에서는 다른 화면에 가려진 메뉴도 검색 결과에 남았습니다.",
             highlights = listOf(
@@ -27,7 +27,7 @@ internal fun mobileQaProject() = ProjectEntity(
             achievements = listOf("메인 화면의 11단계를 Android 실기기와 iOS 시뮬레이터에서 각각 확인했습니다."),
         ),
         ProjectAreaEntity(
-            title = "AI가 작성한 테스트가 잘못된 매물을 걸러내는지 확인하기",
+            title = "AI로 작성한 테스트의 오류 검출 검증",
             period = "02  /  검증 기준",
             description = "검색 결과 화면이 열려도 선택한 조건이 빠지거나 다른 차량의 상세 화면으로 이동할 수 있습니다.",
             highlights = listOf(
@@ -38,7 +38,7 @@ internal fun mobileQaProject() = ProjectEntity(
             achievements = listOf("매물번호와 예상 문구를 일부러 바꿔 해당 단계가 실패하는지 확인했습니다. 한 단계의 오류가 뒤 단계까지 이어지지 않도록 화면 복귀 처리도 보완했습니다."),
         ),
         ProjectAreaEntity(
-            title = "필요한 화면만 다시 실행하기",
+            title = "화면별 선택 실행과 결과 기록",
             period = "03  /  실행 도구와 결과 기록",
             description = "수정한 기능만 다시 확인할 때도 전체 시나리오를 실행하면 실패 위치를 찾고 재현하는 데 시간이 걸립니다.",
             highlights = listOf(
