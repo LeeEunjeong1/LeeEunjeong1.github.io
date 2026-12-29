@@ -19,13 +19,13 @@ internal fun santaPartyProject() = ProjectEntity(
     screenTitles = emptyList(),
     challenges = listOf(
         ProjectChallengeEntity(
-            title = "늦게 도착한 입력이 다음 라운드를 바꾸지 않도록",
+            title = "상태 버전을 이용한 지연 입력 차단",
             problem = "휴대폰마다 네트워크 지연이 달라, 이미 끝난 라운드의 버튼 입력이 다음 화면에서 도착할 수 있음",
             solution = "점수와 진행 상태는 서버에서만 계산하고 화면은 응답을 받아 그리도록 역할을 분리\n단계가 바뀔 때마다 상태 버전을 올리고, 버전이 다른 요청은 상태에 반영하지 않음",
             result = "지난 단계의 요청이 현재 게임을 바꾸지 않도록 제한\n반응속도는 서버 도착 시각으로 재기 때문에 무선 연결 지연이 기록에 포함됨",
         ),
         ProjectChallengeEntity(
-            title = "아무도 자기 선물을 받지 않는 추첨",
+            title = "자기 선물을 제외한 추첨 방식",
             problem = "1등이 선물을 먼저 고른 뒤 남은 사람을 순서대로 추첨하면, 마지막 사람에게 자기 선물만 남을 수 있음",
             solution = "네 명이 모두 자기 선물을 피하는 9가지 배정을 미리 만들고, 1등의 선택과 맞는 배정 중에서 무작위로 결정",
             result = "다시 뽑는 과정 없이 한 번에 결과를 정하고, 9가지 배정 모두 조건을 만족하는지 테스트로 확인",

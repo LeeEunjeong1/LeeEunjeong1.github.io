@@ -27,7 +27,7 @@ private val workflows = listOf(
 @Composable
 internal fun AiWorkflowSection(compact: Boolean) = PortfolioSection("AI 활용과 검증") {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("다른 차량이 열려도 통과하는 테스트라면?", fontSize = 22.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
+        Text("선택한 차량과 열린 차량의 일치 여부 검증", fontSize = 22.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
         Text(
             "Claude Code로 만든 Appium 테스트가 상세 화면을 열어도, 사용자가 선택한 차량이 맞는지는 별도로 확인해야 합니다. " +
                 "목록과 상세의 매물번호를 비교하고, 기대값을 일부러 다른 번호로 바꿔 해당 단계에서 테스트가 실패하는지 직접 확인했습니다.",
