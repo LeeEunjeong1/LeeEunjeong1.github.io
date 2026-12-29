@@ -28,6 +28,7 @@ import io.github.leeeunjeong1.portfolio.core.designsystem.component.PortfolioSec
 import io.github.leeeunjeong1.portfolio.core.model.Project
 import io.github.leeeunjeong1.portfolio.core.model.ProjectArea
 import io.github.leeeunjeong1.portfolio.core.model.ProjectChallenge
+import io.github.leeeunjeong1.portfolio.core.model.ProjectFlow
 import io.github.leeeunjeong1.portfolio.feature.portfolio.component.AutowiniScreenshots
 import io.github.leeeunjeong1.portfolio.feature.portfolio.component.AuctionwiniScreenshots
 import io.github.leeeunjeong1.portfolio.feature.portfolio.component.PicALocaScreenshot
@@ -299,7 +300,27 @@ private fun ProjectCaseCard(area: ProjectArea) = PortfolioCard {
     }
     ProjectCaseRow(CaseStage.Problem, area.description)
     ProjectCaseRow(CaseStage.Solution, area.highlights.joinToString("\n"))
+    if (area.flows.isNotEmpty()) ProjectFlowBox(area.flows)
     ProjectCaseRow(CaseStage.Outcome, area.achievements.joinToString("\n"))
+}
+
+@Composable
+private fun ProjectFlowBox(flows: List<ProjectFlow>) {
+    Column(
+        modifier = Modifier
+            .padding(start = 40.dp)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = .06f), RoundedCornerShape(12.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        flows.forEach { flow ->
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(flow.label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(flow.steps, lineHeight = 25.sp)
+            }
+        }
+    }
 }
 
 private enum class CaseStage(val label: String) {

@@ -6,9 +6,11 @@ class PortfolioLocalDataSource {
         headline = "서비스는 멈추지 않게,\n레거시는 머무르지 않게.",
         introduction = "MAU 28만 명의 오토위니 바이어앱을 포함해 글로벌 중고차 거래·경매 앱 4종을 개발하고 운영하는 Android 개발자 이은정입니다.",
         about = "운영 중인 앱에서 사용자가 기다리거나 같은 일을 반복하는 순간을 찾습니다. 경매 메인 화면은 VPN 환경에서 진입 시간을 직접 재고 WebView에서 Compose로 전환해 약 10초에서 2초로 줄였습니다.\n\n" +
-            "팀에서 매번 APK를 전달하고 기기별로 같은 기능을 확인하는 일도 개선했습니다. AI로 테스트 초안을 만들고, 잘못된 결과를 놓치지 않는지 직접 검증한 뒤 QA 담당자와 함께 쓸 수 있는 실행 도구에 연결했습니다.",
+            "팀에서 매번 APK를 전달하고 기기별로 같은 기능을 확인하는 일도 개선했습니다. AI로 테스트 초안을 만들고, 잘못된 결과를 놓치지 않는지 직접 검증한 뒤 QA 담당자와 함께 쓸 수 있는 실행 도구에 연결했습니다.\n\n" +
+            "이전 회사에서는 위치 기반 SNS의 지도를 Naver Maps에서 Google Maps로 전환했습니다. 지도 축척에 맞는 검색 반경을 계산하고, Android 버전마다 달라지는 위치·미디어 권한에 대응했습니다.",
         skills = listOf(
             "Kotlin", "Jetpack Compose", "MVI", "Multi-module", "Coroutines", "Flow", "Hilt", "Media3",
+            "Google Maps SDK", "Fused Location Provider", "Retrofit", "OkHttp",
             "Appium", "Node.js", "Bitbucket Pipelines", "Fastlane", "Kotlin Multiplatform", "Compose Multiplatform", "Wasm",
         ),
         experiences = listOf(
@@ -36,30 +38,32 @@ class PortfolioLocalDataSource {
                 id = "autowini-buyer",
                 isCompanyProject = true,
                 name = "오토위니 바이어 · 셀러",
-                description = "바이어의 차량 탐색과 재방문 경로 개선 · 셀러의 대용량 영상 업로드 안정화",
+                description = "로그인 만료로 막힌 앱 진입과 Null 응답 크래시 해결 · 바이어의 탐색과 재방문 경로 개선",
                 tags = listOf("Kotlin", "Jetpack Compose", "Firebase Analytics", "App Links", "Multipart Upload"),
                 period = "2023.12 — Present",
                 role = "바이어·셀러 Android 개발 · 레거시 개선 · 운영",
                 team = "(주) 오토위니 · 회사 프로젝트",
                 overview = "MAU 28만·DAU 1.8만 규모의 오토위니 바이어앱에서 차량 탐색부터 구매까지의 행동을 분석하고, 재입고 알림과 상세 링크로 재방문 경로를 넓혔습니다. " +
-                    "셀러앱에서는 판매자가 차량 영상과 서류를 안정적으로 등록할 수 있도록 업로드와 마스킹 기능을 개선했습니다.",
+                    "셀러앱에서는 말소증 마스킹 기능을 개발하고, 대용량 영상을 나눠 보내는 업로드 구조를 설계했습니다.",
                 highlights = listOf(
                     "MAU 28만·DAU 1.8만 글로벌 Android 서비스 운영",
                     "재입고 알림과 App Links를 통한 재진입 경로 확대",
-                    "XML·RecyclerView 화면의 Compose 마이그레이션",
+                    "알림·검색 필터·회원가입·구매 단계 화면의 Compose 전환",
                     "Presigned URL 기반 Multipart Upload 구현",
                 ),
                 areas = listOf(
+                    publicRequestAuthentication(),
+                    nullableVehicleResponse(),
+                    videoDecoderFallback(),
                     ProjectAreaEntity(
-                        title = "오토위니 바이어앱 · 차량 목록 Compose 전환",
+                        title = "오토위니 바이어앱 · 운영 중인 화면을 하나씩 Compose로 옮기기",
                         period = "",
-                        description = "운영 영향을 줄이면서 XML·RecyclerView 기반 차량 목록을 전환해야 하는 상황",
+                        description = "서비스를 계속 운영해야 해서 XML 화면을 한꺼번에 교체하기 어려웠습니다.",
                         highlights = listOf(
-                            "차량 목록 화면에 Jetpack Compose 적용",
-                            "기존 목록 상태와 렌더링 로직 정리",
-                            "기존 기능을 유지하며 차량 목록 화면 단위로 전환",
+                            "알림, 검색 필터, 회원가입·로그인, 구매 단계 화면을 기능 단위로 나눠 전환",
+                            "입력 단계가 많은 회원가입·로그인에는 MVI를 적용해 화면 상태와 이벤트를 분리",
                         ),
-                        achievements = listOf("목록 상태와 UI를 일관되게 관리"),
+                        achievements = listOf("기존 XML 화면과 Compose 화면을 함께 운영하면서 전환 범위를 확대"),
                     ),
                     ProjectAreaEntity(
                         title = "오토위니 바이어앱 · 첫 실행과 언어 설정",
@@ -91,18 +95,7 @@ class PortfolioLocalDataSource {
                         ),
                         achievements = listOf("웹에서 확인한 차량을 앱에서 다시 검색하지 않고 바로 조회"),
                     ),
-                    ProjectAreaEntity(
-                        title = "오토위니 셀러앱 · 대용량 영상 업로드 중 실패한 부분만 재전송",
-                        period = "2024.04 — 2026.04",
-                        description = "차량 영상을 통째로 다시 보내면 업로드가 끝나기 직전에 실패해도 판매자가 처음부터 기다려야 합니다. 반대로 모든 파트를 동시에 보내면 메모리와 네트워크 부담이 커집니다.",
-                        highlights = listOf(
-                            "파일 크기를 서버에 전달하고 응답으로 받은 파트 개수에 맞춰 영상 분할",
-                            "파트별 Presigned URL로 전송하고 동시 전송 수 제한",
-                            "파트별 성공·실패 상태를 관리하고 실패한 파트만 재시도",
-                            "모든 파트 전송 후 서버에 완료 요청을 보내 영상 병합·등록",
-                        ),
-                        achievements = listOf("이미 전송한 파트는 유지하고 실패한 파트만 다시 전송해 판매자의 대기 시간을 줄였습니다. 동시에 전송하는 파트 수를 제한해 메모리 사용량도 관리했습니다."),
-                    ),
+                    multipartVideoUpload(),
                     ProjectAreaEntity(
                         title = "오토위니 셀러앱 · 말소증 민감정보 마스킹",
                         period = "",
@@ -137,7 +130,7 @@ class PortfolioLocalDataSource {
                 name = "옥션위니 바이어 · 셀러",
                 description = "WebView에서 Compose로 전환해 경매 메인 진입 시간 단축 · VPN 실측 약 10초 → 2초",
                 tags = listOf("Kotlin", "Jetpack Compose", "Hilt", "Multi-module", "MVI", "Media3"),
-                period = "2024.08 — Present",
+                period = "2024.07 — Present",
                 role = "바이어앱 네이티브 전환 주도 · 영상 피드 설계 및 구현 · 셀러앱 개발",
                 team = "(주) 오토위니 · 회사 프로젝트",
                 overview = "경매 메인에서 차량이 보이기까지 걸리는 시간을 줄이기 위해 바이어앱의 네이티브 전환을 주도했습니다. " +
@@ -151,7 +144,7 @@ class PortfolioLocalDataSource {
                 areas = listOf(
                     ProjectAreaEntity(
                         title = "옥션위니 바이어앱 · 앱 전체가 아니라 경매 메인부터 바꾼 이유",
-                        period = "2024.08 — 2025.07",
+                        period = "2024.07 — 2025.07",
                         description = "WebView가 경매 콘텐츠를 불러오는 동안 사용자는 흰 화면을 보며 기다렸습니다. VPN을 연결하고 직접 재보니 메인 화면에 진입하기까지 약 10초가 걸렸습니다. 운영 중인 앱 전체를 교체하지 않고 대기가 발생하는 메인부터 바꾸기로 했습니다.",
                         highlights = listOf(
                             "메인을 구역별로 나눠 WebView가 표시하던 경매 콘텐츠를 Jetpack Compose로 직접 렌더링",
@@ -166,7 +159,7 @@ class PortfolioLocalDataSource {
                     ),
                     ProjectAreaEntity(
                         title = "옥션위니 바이어앱 · 스와이프와 앱 전환에 맞춰 영상 제어하기",
-                        period = "2025.10 — 2026.01",
+                        period = "2026.01 — 2026.03",
                         description = "바이어가 차량 상태를 비교하며 영상을 빠르게 넘길 때마다 로딩을 기다려야 했습니다. 그렇다고 여러 영상을 동시에 재생하면 메모리와 네트워크 사용량이 늘어납니다.",
                         highlights = listOf(
                             "재생과 준비를 분리해 VerticalPager의 currentPage만 재생하고 양옆 한 페이지씩만 미리 준비",
@@ -180,6 +173,8 @@ class PortfolioLocalDataSource {
                             "피드에 영상이 보인 횟수와 실제로 시청한 뒤 차량 상세로 이동한 행동을 구분해 분석",
                         ),
                     ),
+                    auctionPagination(),
+                    youtubePlayerLifecycle(),
                     ProjectAreaEntity(
                         title = "옥션위니 셀러앱 · 카히스토리 차량 이력 조회",
                         period = "",
@@ -249,7 +244,7 @@ class PortfolioLocalDataSource {
                 name = "moaZip",
                 description = "부부나 가족이 자산을 함께 관리하고 순자산의 변화를 기록하는 Android 앱",
                 tags = listOf("Kotlin", "Compose", "MVI", "Firebase", "Firestore"),
-                period = "개인 프로젝트",
+                period = "2026.07 — 2026.09",
                 role = "Android 개발 · 기획 · 디자인",
                 team = "개인 프로젝트 · 1인 개발",
                 overview = "예금·투자·보증금·부채를 한곳에 모아 관리하고, 월별 기록을 통해 우리 집 순자산의 변화를 확인하도록 설계",
@@ -257,6 +252,7 @@ class PortfolioLocalDataSource {
                     "Google 로그인과 초대 코드로 가족 구성원 연결",
                     "개인·공동 소유 자산 관리 및 소유자·자산 분류 필터",
                     "월별 자산 스냅샷과 순자산 증감 표시",
+                    "구성원별 수입을 예산과 저축으로 나누는 월간 예산 계획",
                 ),
                 screenTitles = emptyList(),
                 challenges = listOf(
@@ -272,9 +268,16 @@ class PortfolioLocalDataSource {
                         solution = "Compose 화면은 MVI ViewModel, UseCase, Repository 인터페이스를 통해 데이터에 접근하도록 구성\nFirebase Auth·Firestore 구현을 별도 모듈로 분리하고 Hilt로 연결",
                         result = "화면과 Firebase 구현을 분리하고, 기능별 변경 범위를 줄일 수 있도록 구성",
                     ),
+                    ProjectChallengeEntity(
+                        title = "저장된 예산을 유지하면서 데이터 구조 바꾸기",
+                        problem = "처음에는 지출 예산과 저축을 한 목록에 저장해, 이번 달에 얼마를 저축할 수 있는지 따로 계산하기 어려웠음",
+                        solution = "예산과 저축을 별도 필드로 분리해 저장\n이전 구조로 저장된 문서는 읽을 때 항목 이름을 기준으로 예산과 저축으로 나눠 변환\n이번 달 계획이 없으면 지난달 계획을 불러와 이어서 수정",
+                        result = "이전 구조로 저장한 예산도 새 화면에서 조회하고, 매달 같은 항목을 다시 입력하지 않도록 구성\n이름으로 구분하므로 저축 키워드가 없는 이전 항목은 예산으로 분류되는 한계가 있음",
+                    ),
                 ),
                 githubUrl = "https://github.com/LeeEunjeong1/moaZip",
             ),
+            santaPartyProject(),
             ProjectEntity(
                 id = "pp",
                 name = "PP · Private & Public",
@@ -308,50 +311,7 @@ class PortfolioLocalDataSource {
                 githubUrl = "https://github.com/team-ppeople/pp-android",
                 serviceUrl = "https://play.google.com/store/apps/details?id=com.pp.community",
             ),
-            ProjectEntity(
-                id = "picaloca",
-                isCompanyProject = true,
-                name = "PicALoca",
-                description = "이미지 마커 2,000개 이상을 묶어 보여주고 지도 이동 중 중복 요청을 줄인 위치 기반 SNS",
-                tags = listOf("Kotlin", "Google Maps SDK", "FCM", "AppsFlyer"),
-                period = "2022.09 — 2023.09",
-                role = "Android 개발",
-                team = "CB Financial Solution · 회사 프로젝트",
-                overview = "누적 다운로드 9만 건을 넘긴 위치 기반 SNS 피카로카의 Android 글로벌 출시를 담당했습니다. 해외 사용자가 사진을 올리면 촬영 위치와 시각을 자동으로 연결하고, 주변 게시물을 현지 시간 기준으로 탐색할 수 있도록 했습니다.",
-                highlights = listOf(
-                    "날짜·키워드 기반 지도 검색과 이미지 마커",
-                    "Naver Maps에서 Google Maps로 전환하고 4개 언어 지원",
-                    "FCM 키워드·지역 알림과 게시물 피드 개선",
-                    "2,000개 이상 이미지 마커를 클러스터링하고 지도 이동이 끝난 뒤 검색 요청",
-                ),
-                screenTitles = emptyList(),
-                challenges = listOf(
-                    ProjectChallengeEntity(
-                        title = "사진을 찍은 장소와 시각을 현지 기준으로 표시하기",
-                        problem = "글로벌 출시에 맞춰 해외 지도 탐색과 사용자 언어·시간대에 맞는 표시가 필요함",
-                        solution = "Naver Maps에서 Google Maps SDK로 전환하고 한국어·영어·일본어·중국어를 지원했습니다. 사진의 메타데이터에서 촬영 위치와 시각을 읽어 게시물과 연결하고, UTC 시각은 사용자 시간대에 맞춰 표시했습니다.",
-                        result = "해외 사용자도 자신의 언어와 시간대를 기준으로 주변 게시물을 탐색할 수 있도록 지원",
-                    ),
-                    ProjectChallengeEntity(
-                        title = "공유 링크와 알림에서 게시물로 이동하기",
-                        problem = "글로벌 출시 후 외부에서 공유받은 게시물과 앱 안에서 다시 보고 싶은 콘텐츠에 접근할 경로가 필요했습니다.",
-                        solution = "AppsFlyer OneLink로 공유 링크를 앱에 연결하고, FCM으로 키워드·지역 알림을 구현했습니다. 게시물의 위치는 외부 지도와 내비게이션 앱에서도 열 수 있도록 연동했습니다.",
-                        result = "공유받은 게시물에서 장소를 확인한 뒤 외부 지도 앱으로 이동해 경로를 찾을 수 있게 됐습니다.",
-                    ),
-                    ProjectChallengeEntity(
-                        title = "지도 이동 중 반복되는 서버 요청 줄이기",
-                        problem = "지도 이동 중 검색 API 호출과 화면 갱신이 반복됨",
-                        solution = "지도 이동이 멈추고 일정 시간이 지난 뒤 검색 API를 호출하도록 변경",
-                        result = "불필요한 네트워크 호출과 서버 부하를 줄이고 지도 탐색을 안정화함",
-                    ),
-                    ProjectChallengeEntity(
-                        title = "수천 개 이미지 마커의 렌더링 최적화",
-                        problem = "2,000개 이상의 이미지 마커를 한 번에 표시할 때 지도 렌더링이 느려짐",
-                        solution = "Google Maps 마커 클러스터링으로 가까운 이미지 마커를 묶고, 확대하면 개별 게시물을 확인할 수 있게 구성",
-                        result = "지도 렌더링 속도를 개선하고 화면에 겹쳐 보이는 마커를 줄임",
-                    ),
-                ),
-            ),
+            picalocaProject(),
             ProjectEntity(
                 id = "savings-platform",
                 isCompanyProject = true,

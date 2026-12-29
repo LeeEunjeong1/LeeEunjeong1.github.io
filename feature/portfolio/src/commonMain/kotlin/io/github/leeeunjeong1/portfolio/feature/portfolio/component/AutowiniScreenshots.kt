@@ -99,6 +99,15 @@ internal fun SideProjectScreenshots(projectId: String) {
                 }
             }
         }
+        "santa-party" -> PortfolioSection("게임 화면") {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Screenshot(Res.drawable.santa_tv_play, "TV 진행 화면", Modifier, wide = true, aspectRatio = 1280f / 800f)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Screenshot(Res.drawable.santa_phone_play, "휴대폰 리모컨", Modifier.weight(1f), aspectRatio = 780f / 1400f)
+                    Screenshot(Res.drawable.santa_phone_pick, "1등의 선물 선택", Modifier.weight(1f), aspectRatio = 780f / 1400f)
+                }
+            }
+        }
         "ycheck" -> PortfolioSection("앱 화면") {
             Screenshot(Res.drawable.ycheck_preview, "로그인, QR 출석 체크와 출석 현황", Modifier, wide = true, aspectRatio = 1150f / 365f)
         }
